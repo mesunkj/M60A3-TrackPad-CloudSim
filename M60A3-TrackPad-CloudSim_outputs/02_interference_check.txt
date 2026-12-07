@@ -1,0 +1,41 @@
+==============================================================================
+ M60A3-TrackPad-CloudSim | Stage 1 CAD Defeaturing & Zero-Interference Report
+ Generated: 2026-12-07 10:46:30 | CAD Mode: PARAMETRIC_GMSH_OCC
+==============================================================================
+
+[1] Cauchy 1/4-Scale Similarity Law Verification
+  - Geometry Scale Ratio          : 0.25 (1/4)
+  - Contact Area Scale Ratio      : 0.0625 (1/16)
+  - Stress Scale Ratio            : 1.0 (1/1)
+  - Cycle Frequency Scale Ratio   : 4.0 (4/1)
+  - Full-Scale Reference Speed    : 24.0 km/hr (6.667 m/s)
+  - 1/4-Scale Drive Sprocket RPM  : 723.43 RPM
+
+[2] Defeaturing Audit (Non-Load-Bearing Parts Removed)
+  - Safety mesh guards / enclosures       : REMOVED
+  - Fasteners (bolts, nuts, washers)      : REMOVED
+  - Decorative micro-fillets (< 1 mm)     : REMOVED
+  - Retained structural parts             : 3 Wheels + 33 T142 Track Shoes + Concrete Road Plane
+
+[3] 1/4-Scale Track Pad & Rig Key Dimensions
+  - Track Shoe Pitch (p)                  : 44.00 mm
+  - Rubber Pad Footprint (L x W)          : 40.0 mm x 95.0 mm (Area = 38.00 cm^2)
+  - Flat Contact Face (after 2mm chamfer) : 32.76 cm^2
+  - Pad Layer Stack (Rubber + Steel)      : 11.0 mm + 5.0 mm = 16.0 mm
+  - End Wheel Span (Left <-> Right)       : 452.38 mm
+  - Closed 33-Shoe Pitch Perimeter        : 1457.67 mm
+  - Analytical Avg Pressure (~833 N/pad)  : 254.4 kPa (Target Peak FEA: 200-300 kPa)
+
+[4] Quantitative Zero-Interference Audit (Strict > 0.000 mm Required)
+  - Concrete Road <-> Bottom Pad Min Gap  : +0.5000 mm  [PASS]
+  - Center Support Wheel <-> Shoe Inner   : +0.6025 mm  [PASS]
+  - Left Drive Wheel <-> Curved Shoe Inner: +0.7056 mm  [PASS]
+  - Right Idler Wheel <-> Curved Shoe     : +0.7056 mm  [PASS]
+  - Adjacent Shoe-Shoe Straight Gap       : +4.0000 mm  [PASS]
+  - Adjacent Shoe-Shoe Curved Inner Gap   : +2.7090 mm  [PASS]
+  - Wheel-to-Wheel Rim Clearance          : +59.1880 mm  [PASS]
+  - 33-Link Closed Loop Closure Error     : 2.220e-13 mm  [PASS]
+  - Max Link Pitch Discrepancy            : 1.457e-13 mm  [PASS]
+
+OVERALL STAGE 1 STATUS: ALL CHECKS PASSED (ZERO INTERFERENCE CONFIRMED)
+==============================================================================

@@ -1,0 +1,147 @@
+{
+  "project": {
+    "name_en": "M60A3-TrackPad-CloudSim",
+    "name_zh": "M60A3 履帶膠塊路試測試台雲端協同模擬系統",
+    "short_name_zh": "M60A3 履帶膠塊磨耗雲端模擬平台",
+    "version": "1.0.0",
+    "target_platform": "Google Colab Free Tier (2 vCPU, 12 GB RAM)",
+    "drive_root_folder": "M60A3-TrackPad-CloudSim"
+  },
+  "scaling_law": {
+    "law_name": "Cauchy Similarity Law",
+    "geometry_scale": 0.25,
+    "area_scale": 0.0625,
+    "stress_scale": 1.0,
+    "velocity_scale": 1.0,
+    "frequency_scale": 4.0,
+    "real_vehicle_mass_ton": 52.0,
+    "real_ground_pressure_kpa": 93.0,
+    "real_speed_kmh": 24.0,
+    "real_speed_mps": 6.666667
+  },
+  "geometry_1_4_scale": {
+    "n_shoes": 33,
+    "shoe_pitch_m": 0.044,
+    "pad_length_x_m": 0.040,
+    "pad_width_z_m": 0.095,
+    "pad_chamfer_m": 0.002,
+    "rubber_thickness_y_m": 0.011,
+    "steel_backing_thickness_y_m": 0.005,
+    "total_shoe_thickness_y_m": 0.016,
+    "pin_offset_from_inner_m": 0.0025,
+    "end_wheel_radius_m": 0.082,
+    "center_wheel_radius_m": 0.085,
+    "wheel_width_z_m": 0.090,
+    "pitch_radius_m": 0.088,
+    "initial_road_clearance_m": 0.0005,
+    "initial_center_wheel_clearance_m": 0.0005,
+    "road_length_x_m": 48.0,
+    "road_thickness_y_m": 0.500,
+    "road_width_z_m": 0.300,
+    "shoe_mass_kg": 0.38,
+    "wheel_mass_kg": 4.50,
+    "rubber_density_kg_m3": 1150.0,
+    "steel_density_kg_m3": 7850.0
+  },
+  "operating_conditions": {
+    "vertical_load_N": 2500.0,
+    "target_linear_speed_mps": 6.666667,
+    "slip_ratio": 0.035,
+    "target_contact_pressure_min_kpa": 200.0,
+    "target_contact_pressure_max_kpa": 300.0,
+    "ambient_temp_min_C": 18.6,
+    "ambient_temp_max_C": 41.7,
+    "reference_temp_T0_C": 25.0,
+    "short_test_distance_km": 25.0,
+    "observation_interval_km": 5.0
+  },
+  "mbd_pychrono": {
+    "time_step_s": 0.0002,
+    "ramp_duration_s": 0.6,
+    "total_duration_s": 5.0,
+    "steady_start_s": 1.2,
+    "output_sample_dt_s": 0.002,
+    "video_fps": 30,
+    "video_duration_s": 5.0,
+    "tracked_shoe_indices": [0, 16],
+    "contact_rubber_concrete": {
+      "young_modulus_pa": 3.5e6,
+      "poisson_ratio": 0.45,
+      "restitution": 0.05,
+      "mu_static": 0.78,
+      "mu_kinetic": 0.68,
+      "kn": 4.0e5,
+      "gn": 2.0e2,
+      "kt": 1.5e5,
+      "gt": 1.0e2
+    },
+    "contact_wheel_shoe": {
+      "young_modulus_pa": 5.0e6,
+      "poisson_ratio": 0.30,
+      "restitution": 0.02,
+      "mu_static": 0.45,
+      "mu_kinetic": 0.40,
+      "kn": 5.0e5,
+      "gn": 2.4e2,
+      "kt": 2.0e5,
+      "gt": 1.2e2
+    },
+    "hinge_rotational_damping_Nms": 0.004
+  },
+  "fea_calculix": {
+    "mesh_global_size_mm": 9.0,
+    "mesh_contact_refined_size_mm": 5.5,
+    "mesh_concrete_coarse_size_mm": 20.0,
+    "element_order": 2,
+    "rubber_mooney_rivlin": {
+      "C10_MPa": 0.72,
+      "C01_MPa": 0.18,
+      "D1_per_MPa": 0.04,
+      "shore_A_equiv": 70
+    },
+    "steel_elastic": {
+      "E_MPa": 210000.0,
+      "nu": 0.30
+    },
+    "concrete_elastic": {
+      "E_MPa": 32000.0,
+      "nu": 0.20
+    },
+    "contact_friction_mu": 0.68,
+    "contact_stiffness_N_mm3": 120.0,
+    "max_increments": 60,
+    "initial_increment": 0.25,
+    "min_increment": 1e-4,
+    "max_increment": 0.50
+  },
+  "wear_and_life": {
+    "initial_pad_weight_g": 2150.0,
+    "failure_weight_threshold_g": 1634.4,
+    "reference_failure_mileage_km": 231.0,
+    "rubber_hardness_H_MPa": 7.5,
+    "rubber_density_g_cm3": 1.15,
+    "n_pads_per_full_vehicle_track": 160,
+    "full_vehicle_track_pitch_m": 0.176,
+    "extrapolation_max_km": 300.0,
+    "sensitivity_temps_C": [18.6, 25.0, 35.0, 41.7]
+  },
+  "output_files": {
+    "stage1_cad_dir": "01_simplified_cad",
+    "stage1_interference": "02_interference_check.txt",
+    "stage1_preview_png": "01_cad_multiview_preview.png",
+    "stage2_dof_report": "03_topology_dof_report.txt",
+    "stage2_assembly_png": "04_initial_assembly_2D.png",
+    "stage2_snapshot_obj": "05_initial_model_snapshot.obj",
+    "stage2_layout_json": "05_assembly_layout_cache.json",
+    "stage3_forces_csv": "06_dynamic_forces_slip.csv",
+    "stage3_curves_png": "07_force_torque_curves.png",
+    "stage3_video_mp4": "08_rig_motion_preview.mp4",
+    "stage3_summary_json": "06_dynamic_boundary_summary.json",
+    "stage4_mesh_png": "09_pad_mesh_check.png",
+    "stage4_pressure_png": "10_contact_pressure_contour.png",
+    "stage4_deform_vtk": "11_pad_deformation.vtk",
+    "stage4_summary_json": "10_fea_contact_summary.json",
+    "stage5_params_json": "12_calibrated_wear_params.json",
+    "stage5_decay_png": "13_weight_decay_prediction.png"
+  }
+}

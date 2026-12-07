@@ -1,0 +1,13 @@
+# Python & Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# CalculiX intermediate solver scratch files (keep final .vtk, .png, .json outputs!)
+M60A3-TrackPad-CloudSim_outputs/_stage4_ccx_work/
+outputs/_stage4_ccx_work/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

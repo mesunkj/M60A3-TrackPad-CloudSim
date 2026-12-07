@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "generated_at": "2026-12-07 15:45:53",
+  "field_data_source": "REFERENCE_SYNTHETIC_BASELINE",
+  "initial_weight_g": 2150.0,
+  "failure_weight_threshold_g": 1634.4,
+  "allowable_mass_loss_g": 515.6,
+  "archard_base_model": {
+    "formula": "V = k * (W * L) / H",
+    "k_dimensionless": 0.0033737,
+    "W_1_4_mean_N": 839.49,
+    "W_1_4_max_N": 1844.76,
+    "W_full_scale_equiv_N": 13431.84,
+    "L_1_4_per_cycle_mm": 3.149,
+    "L_full_scale_per_cycle_mm": 12.596,
+    "cycles_per_km": 35.511,
+    "hardness_H_MPa": 7.5,
+    "rubber_density_g_cm3": 1.15
+  },
+  "mechanical_coupling": {
+    "fea_peak_contact_pressure_kpa": 375.36,
+    "fea_pressure_concentration_factor": 1.278,
+    "mech_intensity_factor": 1.0
+  },
+  "calibrated_thermal_params": {
+    "formula": "dm = A * (X_n ** P) * exp(B * (T - T0))",
+    "T0_C": 25.0,
+    "A": 3.37002,
+    "P": 0.88598,
+    "B": 0.017257,
+    "B_units": "1/degC"
+  },
+  "calibration_fit": {
+    "r2": 0.999918,
+    "rmse_g": 0.2431,
+    "mae_g": 0.2143,
+    "observed_weights_g": [
+      2150.0,
+      2136.3,
+      2120.9,
+      2104.8,
+      2087.7,
+      2072.3
+    ],
+    "fitted_weights_g": [
+      2150.0,
+      2136.1,
+      2121.15,
+      2104.49,
+      2088.06,
+      2072.14
+    ],
+    "residuals_g": [
+      0.0,
+      -0.205,
+      0.254,
+      -0.305,
+      0.358,
+      -0.164
+    ]
+  },
+  "prediction": {
+    "nominal_cruise_temp_C": 38.0,
+    "predicted_failure_mileage_km": 226.92,
+    "reference_failure_mileage_km": 231.0,
+    "deviation_from_reference_pct": -1.77
+  },
+  "temperature_sensitivity": [
+    {
+      "temp_C": 18.6,
+      "predicted_failure_km": 331.11
+    },
+    {
+      "temp_C": 25.0,
+      "predicted_failure_km": 292.3
+    },
+    {
+      "temp_C": 35.0,
+      "predicted_failure_km": 240.57
+    },
+    {
+      "temp_C": 41.7,
+      "predicted_failure_km": 211.14
+    }
+  ]
+}

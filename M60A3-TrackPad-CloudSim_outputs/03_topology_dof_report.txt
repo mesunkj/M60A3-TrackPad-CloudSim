@@ -1,0 +1,41 @@
+==============================================================================
+ M60A3-TrackPad-CloudSim | Stage 2 PyChrono MBD Topology & DOF Audit Report
+ Generated: 2026-12-07 11:42:46 | PyChrono Version: 9.x/8.x
+==============================================================================
+
+[1] System Rigid Body Inventory
+  - Total Rigid Bodies (incl. Fixed Ground)   : 39
+  - Active Movable Rigid Bodies               : 38
+      * 1x Concrete Road Moving Plane (2000 kg, Prismatic X)
+      * 1x Left Drive Sprocket (4.50 kg, Revolute Z)
+      * 1x Right Idler Wheel (4.50 kg, Revolute Z)
+      * 1x Center Vertical Carrier Yoke (2.00 kg, Prismatic Y)
+      * 1x Center Support Road Wheel (4.50 kg, Revolute Z on Carrier)
+      * 33x T142 Track Shoe Rigid Bodies (0.38 kg each)
+
+[2] Kinematic Joint & Constraint Topology
+  - Total Bilateral Links/Joints              : 39
+      * 1x ChLinkLockPrismatic  (Concrete Road -> Ground, X-axis)
+      * 2x ChLinkLockRevolute   (Left/Right Wheels -> Ground, Z-axis)
+      * 1x ChLinkLockPrismatic  (Center Carrier -> Ground, Y-axis)
+      * 1x ChLinkLockRevolute   (Center Wheel -> Center Carrier, Z-axis)
+      * 1x ChLinkLockPlanar     (Shoe #0 -> Ground, Z=0 Plane Guide)
+      * 32x ChLinkLockRevolute   (Open-Chain Track Hinges #0..#31)
+      * 1x ChLinkLockSpherical  (Loop Closure Hinge #32->#0, avoids over-constraint)
+
+[3] Degrees of Freedom (DOF) & Initial Closure Verification
+  - PyChrono Velocity Coordinates (6*N_act)   : 228
+  - PyChrono Bilateral Constraint Equations   : 191
+  - Raw Algebraic DOF (n_coords - n_constr)   : 37
+  - Effective Physical Mechanism Mobility     : 38 DOFs
+      (Road X: 1 | Wheels Spin: 3 | Center Wheel Y: 1 | 33-Bar Planar Track: 33)
+  - Max Initial Hinge Closure Violation       : 0.000e+00 m  [PASS]
+  - Over-Constraint Lock Check                : PASS (No locked DOFs; center carrier decouples Y-slide & Z-spin)
+
+[4] Contact Model Configuration
+  - Contact Formulation                       : PyChrono SMC (Smooth Method of Contact - Hooke)
+  - Rubber-Concrete Friction (static/kinetic) : 0.78 / 0.68
+  - Wheel-Shoe Friction (static/kinetic)      : 0.45 / 0.4
+
+OVERALL STAGE 2 STATUS: PASS (READY FOR STAGE 3 DYNAMIC STEADY-STATE SOLVE)
+==============================================================================

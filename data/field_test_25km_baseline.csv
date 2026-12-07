@@ -1,0 +1,7 @@
+distance_km,measured_weight_g,pad_temp_C,ambient_temp_C,data_source,notes
+0.0,2150.0,18.6,18.6,REFERENCE_SYNTHETIC_BASELINE,New T142 track pad baseline weight before 25km road test
+5.0,2136.3,24.5,21.0,REFERENCE_SYNTHETIC_BASELINE,5km checkpoint (replace with real rig/field measurement)
+10.0,2120.9,31.2,24.5,REFERENCE_SYNTHETIC_BASELINE,10km checkpoint (replace with real rig/field measurement)
+15.0,2104.8,36.8,27.0,REFERENCE_SYNTHETIC_BASELINE,15km checkpoint (replace with real rig/field measurement)
+20.0,2087.7,39.9,29.0,REFERENCE_SYNTHETIC_BASELINE,20km checkpoint (replace with real rig/field measurement)
+25.0,2072.3,41.7,30.5,REFERENCE_SYNTHETIC_BASELINE,25km checkpoint (replace with real rig/field measurement)

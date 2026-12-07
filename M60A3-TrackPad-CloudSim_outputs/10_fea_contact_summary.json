@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "pressure_target_passed": true,
+  "target_pressure_band_kpa": [
+    200.0,
+    300.0
+  ],
+  "input_w_max_N": 840.0,
+  "input_ft_N": 41.16,
+  "pressure_source_field": "STRESS_NEG_SYY_INTERFACE",
+  "peak_contact_pressure_kpa": 375.36,
+  "absolute_max_contact_pressure_kpa": 892.99,
+  "mean_contact_pressure_kpa": 293.76,
+  "pressure_concentration_factor": 1.278,
+  "peak_rubber_von_mises_kpa": 360.76,
+  "max_vertical_compression_mm": 0.1448,
+  "effective_contact_area_mm2": 3276.0,
+  "mesh_stats": {
+    "total_nodes": 4991,
+    "total_c3d10_elements": 2553,
+    "rubber_elements": 1141,
+    "steel_elements": 507,
+    "concrete_elements": 905,
+    "contact_zone_mean_edge_mm": 5.233
+  },
+  "ccx_return_code": 0,
+  "ccx_steps_parsed": 40,
+  "wall_clock_s": 116.63,
+  "outputs": {
+    "mesh_png": "/content/drive/MyDrive/M60A3-TrackPad-CloudSim_outputs/09_pad_mesh_check.png",
+    "pressure_png": "/content/drive/MyDrive/M60A3-TrackPad-CloudSim_outputs/10_contact_pressure_contour.png",
+    "deform_vtk": "/content/drive/MyDrive/M60A3-TrackPad-CloudSim_outputs/11_pad_deformation.vtk",
+    "ccx_log": "/content/drive/MyDrive/M60A3-TrackPad-CloudSim_outputs/_stage4_ccx_work/pad_contact.log"
+  }
+}

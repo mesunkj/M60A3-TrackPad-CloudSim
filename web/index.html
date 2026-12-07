@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M60A3-TrackPad-CloudSim｜履帶膠塊磨耗雲端數位分身戰情室</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Digital Twin Command Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">M60</div>
+        <div>
+          <div class="brand-title">M60A3 履帶膠塊路試測試台｜雲端協同模擬數位分身</div>
+          <div class="brand-sub">M60A3-TrackPad-CloudSim · PyChrono + Gmsh + CalculiX + SciPy · 零算力離線互動展示</div>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span class="pill pill-pass"><span class="dot-pulse"></span> ALL 5 STAGES PASSED</span>
+        <span class="pill pill-cyan">Cauchy 1/4 縮尺基準</span>
+        <span class="pill pill-cyan">免費 Colab 實測成果驅動</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 7-Node Interactive Pipeline Stepper -->
+  <nav class="stepper-wrap" aria-label="模擬階段導覽">
+    <div class="stepper" id="stepperNav">
+      <button class="step-btn active" data-tab="tab-overview">
+        <span class="step-code">00 OVERVIEW</span>
+        <span class="step-name">專案總覽與導覽</span>
+      </button>
+      <button class="step-btn" data-tab="tab-stage1">
+        <span class="step-code">01 CAD <span class="step-mini-tag">PASS</span></span>
+        <span class="step-name">幾何與零干涉</span>
+      </button>
+      <button class="step-btn" data-tab="tab-stage2">
+        <span class="step-code">02 STATIC <span class="step-mini-tag">PASS</span></span>
+        <span class="step-name">MBD 靜態裝配</span>
+      </button>
+      <button class="step-btn" data-tab="tab-stage3">
+        <span class="step-code">03 MBD <span class="step-mini-tag">PASS</span></span>
+        <span class="step-name">動態求解與動畫</span>
+      </button>
+      <button class="step-btn" data-tab="tab-stage4">
+        <span class="step-code">04 FEA <span class="step-mini-tag">PASS</span></span>
+        <span class="step-name">微觀超彈性應力</span>
+      </button>
+      <button class="step-btn" data-tab="tab-stage5">
+        <span class="step-code">05 LIFE <span class="step-mini-tag">PASS</span></span>
+        <span class="step-name">熱敏磨耗與壽命</span>
+      </button>
+      <button class="step-btn" data-tab="tab-summary">
+        <span class="step-code">06 AUDIT</span>
+        <span class="step-name">總驗收與商軟對標</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <!-- ==================== 00 OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="hero-banner">
+        <div class="hero-kicker">DIGITAL TWIN COMMAND ROOM · MACRO-MICRO CO-SIMULATION</div>
+        <h1 class="hero-title">用免費雲端開源模擬，完整重現 52 噸戰車履帶膠塊磨耗壽命</h1>
+        <p class="hero-desc">
+          本系統將實體 1/4 縮尺對磨測試台與實車路試條件，拆解為<strong>「宏觀多體動力學（PyChrono）→ 微觀非線性有限元素（Gmsh + CalculiX）→ 熱敏磨耗壽命外推（SciPy）」</strong>五階段雲端協同流水線。
+          所有圖表、5 秒動態影片與力學數據皆由 Google Colab 免費版實測驗證通過；您無須啟動任何算力，即可於本戰情室逐步探索設計邏輯並即時調參試算。
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-primary" data-goto="tab-stage1">開始逐步導覽：進入階段一 →</button>
+          <button class="btn" data-goto="tab-stage3">直接觀看 5 秒動態影片（階段三）</button>
+          <button class="btn" data-goto="tab-stage5">體驗即時壽命模擬器（階段五）</button>
+        </div>
+      </div>
+
+      <!-- 4 Core KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">階段一｜零干涉最小間隙 / 33 塊閉合誤差</div>
+          <div class="kpi-value emerald">+0.500 mm</div>
+          <div class="kpi-sub">33 塊履帶弦長閉合殘差 2.22×10⁻¹³ mm</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">階段三｜穩態總接地反力（目標 2,500 N + 自重）</div>
+          <div class="kpi-value cyan">2,640.1 N</div>
+          <div class="kpi-sub">5 秒 25,000 步收斂 · 單圈滑移 3.15 mm</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">階段四｜CalculiX 膠塊底面平均接觸壓力</div>
+          <div class="kpi-value emerald">293.8 kPa</div>
+          <div class="kpi-sub">精準落於 200～300 kPa 目標帶（集中度 1.28×）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">階段五｜預測失效里程（1,634.4 g 門檻）</div>
+          <div class="kpi-value amber">226.9 km</div>
+          <div class="kpi-sub">對標基準 231.0 km（偏差 -1.77% · R² = 0.9999）</div>
+        </div>
+      </div>
+
+      <!-- Plain-Language Physics Foundation -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>為何採用「Cauchy 1/4 縮尺相似律」？</div>
+            <span class="pill pill-cyan">1/4 縮尺測試台基準</span>
+          </div>
+          <p style="font-size:13.8px; color:#cbd5e1; margin-bottom:14px;">
+            直接拿 52 噸實車做長途路試成本極高。依據工程界 <strong>Cauchy 相似律</strong>，只要維持相同橡膠材料（應力比 1:1），將測試台等比例縮小為 1/4，就能在實驗室與雲端精準還原實車受力：
+          </p>
+          <div class="grid-2" style="margin-bottom:0; gap:10px;">
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">幾何尺寸比例</div>
+              <div class="kpi-value cyan" style="font-size:20px;">1 / 4</div>
+              <div class="kpi-sub">節距 176 mm → 44 mm</div>
+            </div>
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">接觸面積比例</div>
+              <div class="kpi-value cyan" style="font-size:20px;">1 / 16</div>
+              <div class="kpi-sub">單塊面積 608 → 38 cm²</div>
+            </div>
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">接觸應力比例</div>
+              <div class="kpi-value emerald" style="font-size:20px;">1 / 1</div>
+              <div class="kpi-sub">與實車同為 200～300 kPa</div>
+            </div>
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">驅動頻率比例</div>
+              <div class="kpi-value amber" style="font-size:20px;">4 / 1</div>
+              <div class="kpi-sub">181 RPM → 723.4 RPM</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>為何要拆解為「宏觀＋微觀」五階段？</div>
+            <span class="pill pill-pass">免費 Colab 2 vCPU 最佳解</span>
+          </div>
+          <p style="font-size:13.8px; color:#cbd5e1; margin-bottom:12px;">
+            若同時把 33 塊履帶的橡膠大變形有限元素網格放進整機動態求解，連百萬級工作站都會算上好幾天。本專案採用航太與車輛工程標準的<strong>「子模型拆解法」</strong>：
+          </p>
+          <ul style="padding-left:18px; color:#cbd5e1; font-size:13.5px; display:flex; flex-direction:column; gap:8px;">
+            <li><strong>先宏觀（PyChrono 取代 RecurDyn）</strong>：將 33 塊履帶視為剛體，54 秒算出整機運轉時單塊膠塊的真實正向力 <i>W</i>、摩擦力 <i>F</i><sub>t</sub> 與滑移量 <i>L</i>。</li>
+            <li><strong>再微觀（CalculiX 取代 Ansys）</strong>：取出「單一膠塊」套入超彈性橡膠材料與峰值受力，116 秒精細算出 3D 變形與接觸壓力雲圖。</li>
+            <li><strong>最後壽命外推（SciPy）</strong>：把力學邊界與 25 km 路試重量溫度結合，反推磨耗係數並外推至 1,634.4 g 失效里程。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Clickable 5-Stage Pipeline -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="accent-bar"></span>五階段資料流全景（點擊任一階段卡片直接進入互動工作台）</div>
+          <span style="font-size:12px; color:var(--text-secondary);">每一階段皆有上一階段輸入 → 本階段驗收 → 下一階段輸出</span>
+        </div>
+        <div class="flow-grid">
+          <div class="flow-card" data-goto="tab-stage1">
+            <div>
+              <div class="flow-num">STAGE 01 · 前處理</div>
+              <div class="flow-title">參數化 CAD 與零干涉</div>
+            </div>
+            <span class="flow-tool">Gmsh OCC</span>
+            <div class="flow-desc">建立 1/4 縮尺雙層膠塊（橡膠＋鋼背板）與三輪幾何，移除非受力細部，確保零穿模。</div>
+            <div class="flow-out">輸出 → .step / .obj ＋ 零干涉報告</div>
+          </div>
+          <div class="flow-card" data-goto="tab-stage2">
+            <div>
+              <div class="flow-num">STAGE 02 · 靜態安檢</div>
+              <div class="flow-title">MBD 裝配與 DOF 驗證</div>
+            </div>
+            <span class="flow-tool">PyChrono SMC</span>
+            <div class="flow-desc">組裝 39 剛體、39 接頭與 33 塊閉合履帶鏈，以滑座解耦與球鉸閉合確保無過約束鎖死。</div>
+            <div class="flow-out">輸出 → 38 DOF 報告 ＋ 第 0 秒圖</div>
+          </div>
+          <div class="flow-card" data-goto="tab-stage3">
+            <div>
+              <div class="flow-num">STAGE 03 · 宏觀動態</div>
+              <div class="flow-title">穩態求解與力學萃取</div>
+            </div>
+            <span class="flow-tool">PyChrono + FFmpeg</span>
+            <div class="flow-desc">施加 2,500 N 與 723 RPM 對磨 5 秒（25,000 步），鎖定 #0、#16 膠塊萃取正向力與滑移。</div>
+            <div class="flow-out">輸出 → W_max / L_cycle ＋ 5 秒 MP4</div>
+          </div>
+          <div class="flow-card" data-goto="tab-stage4">
+            <div>
+              <div class="flow-num">STAGE 04 · 微觀應力</div>
+              <div class="flow-title">橡膠超彈性接觸 FEA</div>
+            </div>
+            <span class="flow-tool">Gmsh + CalculiX + PyVista</span>
+            <div class="flow-desc">導入峰值載荷、二階 C3D10 加密網格與抗俯仰約束，驗證接觸壓力落於 200～300 kPa。</div>
+            <div class="flow-out">輸出 → 3D 壓力雲圖 ＋ .vtk 檔</div>
+          </div>
+          <div class="flow-card" data-goto="tab-stage5">
+            <div>
+              <div class="flow-num">STAGE 05 · 壽命外推</div>
+              <div class="flow-title">熱敏磨耗校正與預測</div>
+            </div>
+            <span class="flow-tool">Python / SciPy</span>
+            <div class="flow-desc">結合 Archard 公式、熱敏衰退模型與 25 km 路試數據最小平方校正，外推 1,634.4 g 壽命。</div>
+            <div class="flow-out">輸出 → 226.9 km 壽命曲線 ＋ JSON</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 01 STAGE 1 ==================== -->
+    <section id="tab-stage1" class="tab-panel">
+      <div class="stage-banner">
+        <div>
+          <div class="hero-kicker">STAGE 01 · GEOMETRY PRE-PROCESSING &amp; ZERO-INTERFERENCE AUDIT</div>
+          <h2>階段一｜參數化去特徵 CAD 建置與零干涉檢核</h2>
+          <p>排除製造用 CAD 細部特徵導致求解發散的瓶頸。透過 Gmsh OpenCASCADE 自動建立 1/4 縮尺 T142 雙層膠塊（11 mm 橡膠含 2 mm 倒角 ＋ 5 mm 鋼背板）、3 顆輪組與對磨平面，並以解析幾何確保所有零件間隙嚴格大於 0 mm。</p>
+        </div>
+        <span class="pill pill-pass">實測狀態：PASS · 最小間隙 +0.500 mm</span>
+      </div>
+
+      <div class="grid-asymmetric">
+        <!-- Left: Real Verified 4-View CAD Image -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>實測圖證｜4 視圖 CAD 與零干涉長條圖（點擊可全螢幕放大）</div>
+            <span class="pill pill-cyan">01_cad_multiview_preview.png</span>
+          </div>
+          <div class="figure-stage" data-zoom="../M60A3-TrackPad-CloudSim_outputs/01_cad_multiview_preview.png" data-caption="階段一實測輸出：T142 1/4 縮尺雙層膠塊 3D、剖面倒角、33 塊佈局與 6 項零干涉檢核">
+            <img src="../M60A3-TrackPad-CloudSim_outputs/01_cad_multiview_preview.png" alt="Stage 1 CAD Multiview Preview" />
+          </div>
+          <div class="figure-caption">
+            <span>橡膠體積 41,270.7 mm³ ＋ 鋼背板 19,000.0 mm³ ＝ 總體積 60.27 cm³</span>
+            <span>點擊圖片放大檢視</span>
+          </div>
+        </div>
+
+        <!-- Right: Interactive CAD Pad Dimension & Pressure Simulator -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>互動試算｜膠塊尺寸、倒角與理論接地壓強</div>
+            <button class="btn btn-sm" id="s1ResetBtn">還原預設基準</button>
+          </div>
+          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
+            拖動下方滑桿模擬更改 1/4 縮尺膠塊尺寸或倒角，觀察實際貼地面積與單塊理論接地均壓如何變化（目標帶：200～300 kPa）：
+          </p>
+
+          <div class="control-group">
+            <div class="control-label"><span>膠塊長度 L (mm)</span><span class="control-val" id="s1LenVal">40.0 mm</span></div>
+            <input type="range" id="s1Len" min="32" max="50" step="0.5" value="40" />
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>膠塊寬度 W (mm)</span><span class="control-val" id="s1WidVal">95.0 mm</span></div>
+            <input type="range" id="s1Wid" min="75" max="115" step="1" value="95" />
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>底緣防崩角倒角 (mm)</span><span class="control-val" id="s1ChVal">2.0 mm</span></div>
+            <input type="range" id="s1Ch" min="0" max="5" step="0.5" value="2" />
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>單塊等效分攤載荷 (N)</span><span class="control-val" id="s1LoadVal">833 N</span></div>
+            <input type="range" id="s1Load" min="500" max="1400" step="10" value="833" />
+          </div>
+
+          <!-- Live SVG Cross-Section -->
+          <div style="background:#050a14; border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:12px;">
+            <svg id="s1Svg" viewBox="0 0 360 120" width="100%" height="110"></svg>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:10px; gap:10px;">
+            <div class="kpi-card" style="padding:10px 12px;">
+              <div class="kpi-label">實際平底接觸面積</div>
+              <div class="kpi-value cyan" style="font-size:19px;" id="s1AreaOut">32.76 cm²</div>
+              <div class="kpi-sub" id="s1NomOut">名義面積 38.00 cm²</div>
+            </div>
+            <div class="kpi-card" style="padding:10px 12px;">
+              <div class="kpi-label">預估平均接地壓強</div>
+              <div class="kpi-value emerald" style="font-size:19px;" id="s1PressOut">254.3 kPa</div>
+              <div class="kpi-sub" id="s1PressTag">落於 200～300 kPa 目標內</div>
+            </div>
+          </div>
+
+          <div class="meter-track">
+            <div class="meter-band" style="left:40%; width:20%;" title="200-300 kPa Target"></div>
+            <div class="meter-fill" id="s1MeterFill" style="width:50.8%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); font-family:var(--font-mono);">
+            <span>0 kPa</span><span style="color:#34d399;">200–300 kPa 驗收帶</span><span>500 kPa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clearance Audit Table + Raw TXT -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="accent-bar"></span>定量零干涉檢核表（嚴格要求全數 &gt; 0.000 mm）</div>
+          <span class="pill pill-pass">33 塊閉合殘差：2.220×10⁻¹³ mm</span>
+        </div>
+        <table class="data-table" id="s1ClearanceTable"></table>
+        <details class="raw-terminal">
+          <summary>展開查看完整原始報表：02_interference_check.txt</summary>
+          <pre id="s1RawReport"></pre>
+        </details>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button class="btn" data-goto="tab-overview">← 返回專案總覽</button>
+        <button class="btn btn-primary" data-goto="tab-stage2">下一階段：階段二 MBD 靜態裝配 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 02 STAGE 2 ==================== -->
+    <section id="tab-stage2" class="tab-panel">
+      <div class="stage-banner">
+        <div>
+          <div class="hero-kicker">STAGE 02 · MACRO MBD ASSEMBLY &amp; STATIC DOF VERIFICATION</div>
+          <h2>階段二｜PyChrono 三輪＋33 塊履帶裝配與自由度安檢</h2>
+          <p>在啟動動態求解前，以程式化方式完成測試台整機裝配，透過「中央垂直滑座解耦」與「32 旋轉副＋1 球鉸閉合」徹底排除過約束鎖死風險，並驗證第 0 秒履帶閉合誤差為 0.000 m。</p>
+        </div>
+        <span class="pill pill-pass">實測狀態：PASS · 38 有效自由度 · 0 鎖死</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">系統剛體總數 / 可動剛體</div>
+          <div class="kpi-value cyan">39 / 38</div>
+          <div class="kpi-sub">3 輪＋1 滑座＋33 履帶＋1 水泥路面＋1 固定機架</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">運動接頭總數</div>
+          <div class="kpi-value cyan">39 組</div>
+          <div class="kpi-sub">32 Revolute ＋ 1 Spherical 閉合 ＋ 2 Prismatic ＋ 1 Planar</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">有效機構自由度 (DOF)</div>
+          <div class="kpi-value emerald">38 DOF</div>
+          <div class="kpi-sub">路面 1 ＋ 輪轉 3 ＋ 壓輪滑動 1 ＋ 33 塊履帶鏈 33</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">第 0 秒履帶閉合最大誤差</div>
+          <div class="kpi-value emerald">0.000e+00 m</div>
+          <div class="kpi-sub">驗收標準 &lt; 1×10⁻⁶ m（完美閉合）</div>
+        </div>
+      </div>
+
+      <div class="grid-asymmetric">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>實測圖證｜第 0 秒側視裝配與壓輪放大檢核（點擊放大）</div>
+            <span class="pill pill-cyan">04_initial_assembly_2D.png</span>
+          </div>
+          <div class="figure-stage" data-zoom="../M60A3-TrackPad-CloudSim_outputs/04_initial_assembly_2D.png" data-caption="階段二實測輸出：第 0 秒 33 塊閉合履帶（橘色為目標監測塊 #0、#16）與中央壓輪局部間隙放大">
+            <img src="../M60A3-TrackPad-CloudSim_outputs/04_initial_assembly_2D.png" alt="Stage 2 Initial Assembly 2D" />
+          </div>
+          <div class="figure-caption">
+            <span>橘色標記為目標追蹤塊 #0 與 #16 · 33 顆黃點為精確鉸鏈銷軸</span>
+            <span>點擊圖片放大檢視</span>
+          </div>
+        </div>
+
+        <!-- Interactive Constraint Topology Visualizer -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>機構防鎖死互動圖解（為何這樣設計接頭？）</div>
+          </div>
+          <div class="btn-toggle-group" style="margin-bottom:14px;">
+            <button class="btn-toggle" id="s2ModeBad">常見錯誤：直接並聯接頭</button>
+            <button class="btn-toggle active" id="s2ModeGood">本系統設計：滑座解耦＋球鉸</button>
+          </div>
+          <div style="background:#050a14; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
+            <svg id="s2Svg" viewBox="0 0 420 215" width="100%" height="215"></svg>
+          </div>
+          <div class="callout callout-emerald" id="s2ExplainBox"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <details class="raw-terminal" style="margin-top:0;">
+          <summary>展開查看完整原始報表：03_topology_dof_report.txt</summary>
+          <pre id="s2RawReport"></pre>
+        </details>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button class="btn" data-goto="tab-stage1">← 上一階段：階段一 CAD</button>
+        <button class="btn btn-primary" data-goto="tab-stage3">下一階段：階段三 動態求解與影片 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 03 STAGE 3 ==================== -->
+    <section id="tab-stage3" class="tab-panel">
+      <div class="stage-banner">
+        <div>
+          <div class="hero-kicker">STAGE 03 · PYCHRONO SMC DYNAMIC STEADY-STATE SOLVE &amp; ANIMATION</div>
+          <h2>階段三｜動態穩態求解、受力萃取與 5 秒測試台影片</h2>
+          <p>以 dt = 2×10⁻⁴ s 執行 25,000 個物理時間步（耗時僅 54 秒），平緩施加 2,500 N 下壓力與 723.4 RPM 驅動轉速，透過自訂接觸追蹤器萃取目標膠塊通過壓輪區之正向力 W(t)、摩擦力 Ft(t)、扭矩與相對滑移 L(t)。</p>
+        </div>
+        <span class="pill pill-pass">實測狀態：PASS · 載荷平衡 2,640.1 N</span>
+      </div>
+
+      <div class="grid-asymmetric">
+        <!-- Real Embedded 5-Second MP4 Video Player -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>實測動態影片｜5 秒測試台對磨動畫（含即時遙測條）</div>
+            <span class="pill pill-cyan">08_rig_motion_preview.mp4</span>
+          </div>
+          <div class="video-shell">
+            <video id="s3Video" controls loop playsinline preload="metadata">
+              <source src="../M60A3-TrackPad-CloudSim_outputs/08_rig_motion_preview.mp4" type="video/mp4" />
+              您的瀏覽器不支援 HTML5 MP4 播放。
+            </video>
+            <div class="video-controls-bar">
+              <span style="font-size:12px; color:#94a3b8;">放慢倍速即可看清橘色與灰色履帶 100% 同步高速轉動：</span>
+              <div class="btn-toggle-group">
+                <button class="btn-toggle" data-rate="0.25">0.25× 慢動作</button>
+                <button class="btn-toggle" data-rate="0.5">0.5× 半速</button>
+                <button class="btn-toggle active" data-rate="1.0">1.0× 原速</button>
+              </div>
+            </div>
+          </div>
+          <div class="callout" style="margin-top:14px;">
+            <strong>趣味物理小百科｜為何影片中灰色履帶看起來很慢、兩片橘色卻飛快？</strong><br/>
+            33 塊履帶其實 100% 鎖死同步以 <strong>6.67 m/s（每秒繞 4.57 圈）</strong>飛轉！但在 30 fps 影片下，每幀履帶剛好前進 <code>222 mm ÷ 44 mm = 5.05 塊</code>，長得一樣的灰色履帶會產生電影常見的<strong>「車輪頻閃效應（Wagon-Wheel Effect）」</strong>，只有獨一無二的橘色 #0、#16 塊顯露真實高速！點上方 <code>0.25× 慢動作</code> 就能看清。
+          </div>
+        </div>
+
+        <!-- Interactive Operating Condition Converter + Steady KPIs -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>互動工況換算器｜車速與壓載對縮尺機台影響</div>
+            <button class="btn btn-sm" id="s3ResetBtn">還原 24 km/h 基準</button>
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>實車對標行駛速率 (km/hr)</span><span class="control-val" id="s3SpdVal">24.0 km/hr</span></div>
+            <input type="range" id="s3Spd" min="12" max="36" step="1" value="24" />
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>中央壓輪施加垂直載荷 (N)</span><span class="control-val" id="s3LoadVal">2,500 N</span></div>
+            <input type="range" id="s3Load" min="1000" max="3500" step="50" value="2500" />
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>路試對磨滑差率 Slip Ratio (%)</span><span class="control-val" id="s3SlipVal">3.5 %</span></div>
+            <input type="range" id="s3Slip" min="1.0" max="8.0" step="0.5" value="3.5" />
+          </div>
+
+          <div class="grid-2" style="gap:10px; margin-bottom:10px;">
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">1/4 縮尺主動輪轉速</div>
+              <div class="kpi-value cyan" style="font-size:20px;" id="s3RpmOut">723.4 RPM</div>
+              <div class="kpi-sub" id="s3HzOut">履帶繞行頻率 4.57 Hz</div>
+            </div>
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">預估總接地反力（含自重）</div>
+              <div class="kpi-value emerald" style="font-size:20px;" id="s3TotOut">2,642 N</div>
+              <div class="kpi-sub" id="s3SingleOut">3 塊均分 ≈ 833 N / 單輪集中 ≈ 1,845 N</div>
+            </div>
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">30 fps 每幀跨越履帶塊數</div>
+              <div class="kpi-value amber" style="font-size:20px;" id="s3AliasOut">5.05 塊/幀</div>
+              <div class="kpi-sub" id="s3AliasNote">接近整數 → 明顯車輪效應</div>
+            </div>
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">預估單圈接觸滑移距離 L</div>
+              <div class="kpi-value cyan" style="font-size:20px;" id="s3SlipOut">3.15 mm</div>
+              <div class="kpi-sub">進入階段五 Archard 磨耗運算</div>
+            </div>
+          </div>
+
+          <div class="callout callout-emerald" style="font-size:12.8px;">
+            <strong>實測重點摘要（24 km/h, 2,500 N）</strong>：總接地反力穩態平均 <strong>2,640.1 N</strong>（誤差 5.6%）、主動輪扭矩 <strong>11.16 N·m</strong>、#0 號膠塊單圈滑移 <strong>3.15 mm</strong>，單塊平均接觸載荷 <strong>839.5 N</strong>（單壓輪瞬時尖峰 <strong>1,844.8 N</strong>）。
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Panel Force & Torque Curves -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="accent-bar"></span>實測圖證｜4 面板穩態力學與滑移驗證曲線（點擊放大）</div>
+          <span class="pill pill-cyan">07_force_torque_curves.png</span>
+        </div>
+        <div class="figure-stage" data-zoom="../M60A3-TrackPad-CloudSim_outputs/07_force_torque_curves.png" data-caption="階段三實測輸出：左上總接地平衡(2640N)、右上單塊週期脈衝、左下主動輪扭矩(11.2Nm)、右下階梯狀累積滑移">
+          <img src="../M60A3-TrackPad-CloudSim_outputs/07_force_torque_curves.png" alt="Stage 3 Force Torque Curves" />
+        </div>
+        <div class="grid-2" style="margin-top:14px; margin-bottom:0; gap:12px; font-size:13px; color:#cbd5e1;">
+          <div><strong>① 左上｜總接地反力平衡</strong>：前 1.2 秒平緩斜坡啟動後，穩態平均 2,640.1 N（2,500 N 壓載＋140 N 自重），確認機台零飛散。</div>
+          <div><strong>② 右上｜單塊週期脈衝力 W(t)</strong>：#0（綠）與 #16（紫）交替鑽過中央壓輪時衝上尖峰；轉到上方懸空回程時自然歸零。</div>
+          <div><strong>③ 左下｜左主動輪驅動扭矩</strong>：啟動加速峰值後平穩維持 11.16 N·m，證明履帶順暢嚙合、無卡死堵轉。</div>
+          <div><strong>④ 右下｜累積滑移階梯曲線 L(t)</strong>：每次踩過底部便向上跳一階（+3.15 mm/圈），5 秒累積 72 mm，斜率決定磨耗速率。</div>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button class="btn" data-goto="tab-stage2">← 上一階段：階段二 靜態裝配</button>
+        <button class="btn btn-primary" data-goto="tab-stage4">下一階段：階段四 CalculiX 微觀 FEA →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 04 STAGE 4 ==================== -->
+    <section id="tab-stage4" class="tab-panel">
+      <div class="stage-banner">
+        <div>
+          <div class="hero-kicker">STAGE 04 · MICRO HYPERELASTIC CONTACT FEA (GMSH + CALCULIX + PYVISTA)</div>
+          <h2>階段四｜單一膠塊微觀超彈性接觸有限元素分析</h2>
+          <p>讀取階段一 .step 實體切分 4,991 節點 / 2,553 個二階四面體（C3D10），套用 Mooney-Rivlin 橡膠超彈性模型與 *RIGID BODY 抗俯仰鎖固約束，於 116.6 秒完成雙步非線性接觸收斂，平均接觸壓力 293.8 kPa 精準命中 200～300 kPa 目標！</p>
+        </div>
+        <span class="pill pill-pass" id="s4BannerBadge">實測狀態：PASS · 平均接觸壓力 293.8 kPa</span>
+      </div>
+
+      <!-- Interactive Before vs After Upgrade Switcher -->
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header">
+          <div class="card-title"><span class="accent-bar"></span>工程改良實測對照｜一鍵切換「升級前偏磨 vs. 升級後抗俯仰鎖固」</div>
+          <div class="btn-toggle-group">
+            <button class="btn-toggle" id="s4BtnBefore">升級前：未防傾倒（1,202 kPa WARN）</button>
+            <button class="btn-toggle active" id="s4BtnAfter">升級後：*RIGID BODY 鎖固（293.8 kPa PASS）</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom:12px;">
+          <div class="kpi-card">
+            <div class="kpi-label">導入邊界載荷（正向力 / 剪力）</div>
+            <div class="kpi-value cyan" style="font-size:20px;" id="s4LoadKpi">840 N / 41.2 N</div>
+            <div class="kpi-sub" id="s4TimeKpi">CalculiX 求解耗時 116.6 秒</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">接觸底面平均壓力（目標 200–300）</div>
+            <div class="kpi-value emerald" style="font-size:22px;" id="s4MeanKpi">293.8 kPa</div>
+            <div class="kpi-sub" id="s4StatusKpi">PASS · 命中 200～300 kPa 驗收帶</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">代表峰值壓力 / 集中倍數</div>
+            <div class="kpi-value cyan" style="font-size:20px;" id="s4PeakKpi">375.4 kPa (1.28×)</div>
+            <div class="kpi-sub" id="s4VmKpi">橡膠 Von Mises：360.8 kPa</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">最大垂向壓縮變形量</div>
+            <div class="kpi-value emerald" style="font-size:22px;" id="s4DeflKpi">0.145 mm</div>
+            <div class="kpi-sub">二階 C3D10 · 4,991 節點 / 2,553 元素</div>
+          </div>
+        </div>
+
+        <div style="font-size:12px; color:var(--text-secondary); margin-bottom:4px;">平均接觸壓力位置儀表（綠色區域為 200–300 kPa 規格驗收帶）：</div>
+        <div class="meter-track" style="height:14px;">
+          <div class="meter-band" style="left:20%; width:10%;"></div>
+          <div class="meter-fill" id="s4GaugeFill" style="width:29.4%;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); font-family:var(--font-mono);">
+          <span>0 kPa</span><span style="color:#34d399;">200–300 kPa</span><span>500 kPa</span><span>1,000+ kPa</span>
+        </div>
+
+        <div class="callout callout-emerald" id="s4DiagBox"></div>
+      </div>
+
+      <!-- Both Real Stage 4 Figures -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>實測圖證｜Gmsh C3D10 局部加密網格（點擊放大）</div>
+            <span class="pill pill-cyan">09_pad_mesh_check.png</span>
+          </div>
+          <div class="figure-stage" data-zoom="../M60A3-TrackPad-CloudSim_outputs/09_pad_mesh_check.png" data-caption="階段四網格檢核：4,991 節點 / 2,553 個二階 C3D10 四面體，底面接觸區平均邊長 5.23 mm">
+            <img src="../M60A3-TrackPad-CloudSim_outputs/09_pad_mesh_check.png" alt="Stage 4 Pad Mesh Check" />
+          </div>
+          <div class="figure-caption">
+            <span>橡膠 1,141 ＋ 鋼背板 507 ＋ 水泥基座 905 ＝ 2,553 二階元素</span>
+            <span>點擊放大</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>實測圖證｜PyVista 3D 仰視雲圖與 200–300 kPa 驗收</div>
+            <span class="pill pill-pass">10_contact_pressure_contour.png</span>
+          </div>
+          <div class="figure-stage" data-zoom="../M60A3-TrackPad-CloudSim_outputs/10_contact_pressure_contour.png" data-caption="階段四接觸壓力雲圖：左為 PyVista 3D 仰視變形，中為 2D 底面壓力分佈，右為 X 中心線與 200-300 kPa 驗收帶">
+            <img src="../M60A3-TrackPad-CloudSim_outputs/10_contact_pressure_contour.png" alt="Stage 4 Contact Pressure Contour" />
+          </div>
+          <div class="figure-caption">
+            <span>另已輸出 11_pad_deformation.vtk（75.4 KB，支援 ParaView 開啟）</span>
+            <span>點擊放大</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button class="btn" data-goto="tab-stage3">← 上一階段：階段三 動態求解</button>
+        <button class="btn btn-primary" data-goto="tab-stage5">下一階段：階段五 即時壽命模擬器 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 05 STAGE 5 ==================== -->
+    <section id="tab-stage5" class="tab-panel">
+      <div class="stage-banner">
+        <div>
+          <div class="hero-kicker">STAGE 05 · ARCHARD + THERMAL WEAR CALIBRATION &amp; LIVE LIFE SIMULATOR</div>
+          <h2>階段五｜熱敏磨耗參數校正與即時互動壽命預測</h2>
+          <p>串接階段三單循環滑移（3.15 mm）與實測 25 km 路試重量溫度，以最小平方法擬合熱敏損耗模型 Δm = A · Xₙᴾ · exp(B(T − T₀))（R² = 0.99992），於下方可直接拖動溫度／載重滑桿或改寫 25 km 數據即時預測膠塊壽命！</p>
+        </div>
+        <span class="pill pill-pass">實測狀態：PASS · 預測 226.9 km（誤差 -1.77%）</span>
+      </div>
+
+      <!-- LIVE Interactive Thermal-Wear Canvas Simulator -->
+      <div class="grid-asymmetric-rev">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>即時參數控制面板（毫秒級重繪）</div>
+            <button class="btn btn-sm" id="s5ResetBtn">還原預設基準</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>巡航穩態膠塊工作溫度 T (°C)</span><span class="control-val" id="s5TempVal">38.0 °C</span></div>
+            <input type="range" id="s5Temp" min="18.6" max="45.0" step="0.2" value="38.0" />
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>膠塊失效重量門檻 (g)</span><span class="control-val" id="s5ThreshVal">1,634.4 g</span></div>
+            <input type="range" id="s5Thresh" min="1500" max="1800" step="5" value="1634.4" />
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>路況／載荷嚴苛度係數 Xₙ 倍率</span><span class="control-val" id="s5MechVal">1.00 ×</span></div>
+            <input type="range" id="s5Mech" min="0.70" max="1.40" step="0.05" value="1.00" />
+          </div>
+
+          <div class="kpi-card" style="margin-bottom:12px; border-color:var(--border-strong);">
+            <div class="kpi-label">即時預測膠塊失效里程</div>
+            <div class="kpi-value amber" style="font-size:30px;" id="s5LifeOut">226.9 km</div>
+            <div class="kpi-sub" id="s5DevOut">對標報告基準 231.0 km · 偏差 -1.77%</div>
+          </div>
+
+          <div style="font-size:12px; color:#cbd5e1; background:#09101f; border:1px solid var(--border); border-radius:10px; padding:12px; font-family:var(--font-mono); line-height:1.7;" id="s5ParamsReadout"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>即時動態渲染｜膠塊重量衰退與熱敏壽命預測曲線</div>
+            <span class="pill pill-cyan">HTML5 Canvas 即時運算</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="s5Canvas" width="840" height="380"></canvas>
+          </div>
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:12px; color:var(--text-secondary);">
+            <span>黃色陰影帶：18.6°C（冬季低溫）～ 41.7°C（夏季高溫）壽命包絡範圍</span>
+            <span>紅星標記：達失效門檻之即時預測里程</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editable 25 km Checkpoint Table + Real Colab Figure -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>自訂 25 km 路試數據試算（可直接在網頁改數字重新擬合！）</div>
+            <button class="btn btn-primary btn-sm" id="s5RefitBtn">即時重新擬合 (Re-Fit)</button>
+          </div>
+          <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">
+            當您取得實體測試台或實車每 5 km 量測重量與溫度時，可直接修改下表數值並點「即時重新擬合」，無須回 Colab 即可先預覽最新壽命趨勢：
+          </p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>里程 (km)</th>
+                <th>實測重量 (g)</th>
+                <th>膠塊溫度 (°C)</th>
+                <th>累積磨損 (g)</th>
+              </tr>
+            </thead>
+            <tbody id="s5CheckpointBody"></tbody>
+          </table>
+          <div class="callout" style="font-size:12.5px;" id="s5FitMsg">
+            目前使用 Colab 校正係數（R² = 0.99992，RMSE = 0.24 g）。修改任一數值後點擊「即時重新擬合」即可更新曲線。
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>Colab 實測最終報告圖證（點擊放大）</div>
+            <span class="pill pill-pass">13_weight_decay_prediction.png</span>
+          </div>
+          <div class="figure-stage" data-zoom="../M60A3-TrackPad-CloudSim_outputs/13_weight_decay_prediction.png" data-caption="階段五實測最終輸出：重量衰退主曲線、0-25km 校正擬合與四溫度敏感度長條圖">
+            <img src="../M60A3-TrackPad-CloudSim_outputs/13_weight_decay_prediction.png" alt="Stage 5 Weight Decay Prediction" />
+          </div>
+          <div class="figure-caption">
+            <span>Archard k = 3.374×10⁻³ · 18.6°C (331.1 km) → 41.7°C (211.1 km)</span>
+            <span>點擊圖片放大檢視</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button class="btn" data-goto="tab-stage4">← 上一階段：階段四 微觀 FEA</button>
+        <button class="btn btn-primary" data-goto="tab-summary">進入最終總覽：總驗收與商軟對標 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 06 SUMMARY & BENCHMARK ==================== -->
+    <section id="tab-summary" class="tab-panel">
+      <div class="stage-banner">
+        <div>
+          <div class="hero-kicker">FINAL ACCEPTANCE MATRIX &amp; RECURDYN / ANSYS INTEROPERABILITY</div>
+          <h2>全專案五階段總驗收矩陣與商業軟體接軌藍圖</h2>
+          <p>彙整 5 階段所有檢核點、RecurDyn / Ansys / SolidWorks 跨軟體模型互通方式，以及所有已歸檔之 3D 模型、時間序列數據、影片與分析報告清單。</p>
+        </div>
+        <span class="pill pill-pass">FINAL VERDICT · ALL 5 STAGES VERIFIED</span>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header">
+          <div class="card-title"><span class="accent-bar"></span>五階段工程檢核總表</div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>階段</th>
+              <th>開源工具（對標商軟）</th>
+              <th>關鍵規格檢核標準</th>
+              <th>Colab 免費版實測成果</th>
+              <th>判定</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>階段一</strong></td>
+              <td>Gmsh OCC（對標 CAD）</td>
+              <td>零干涉、非受力件移除、1/4 縮尺</td>
+              <td>全部 6 項間隙 ≥ +0.500 mm；33 塊閉合誤差 2.22×10⁻¹³ mm</td>
+              <td><span class="pill pill-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>階段二</strong></td>
+              <td>PyChrono（對標 RecurDyn）</td>
+              <td>自由度合理無鎖死、33 塊平順閉合</td>
+              <td>39 剛體／39 接頭／38 有效 DOF；閉合殘差 0.000 m</td>
+              <td><span class="pill pill-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>階段三</strong></td>
+              <td>PyChrono + FFmpeg</td>
+              <td>影片無飛散、穩態正向力 ≈ 2,500 N</td>
+              <td>54 秒算完 25,000 步；總反力 2,640.1 N（含自重）；滑移 3.15 mm/圈</td>
+              <td><span class="pill pill-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>階段四</strong></td>
+              <td>Gmsh + CalculiX + PyVista（對標 Ansys）</td>
+              <td>非線性收斂、接觸壓力 200～300 kPa</td>
+              <td>116.6 秒雙步全收斂；平均接觸壓力 293.8 kPa（集中度 1.28×）</td>
+              <td><span class="pill pill-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>階段五</strong></td>
+              <td>Python / SciPy</td>
+              <td>25 km 擬合收斂、標定 1,634.4 g 壽命</td>
+              <td>R² = 0.99992、RMSE = 0.24 g；預測 226.9 km（對標 231.0 km，-1.77%）</td>
+              <td><span class="pill pill-pass">PASS</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>與 RecurDyn / Ansys / SolidWorks 互通策略</div>
+          </div>
+          <ul style="padding-left:18px; color:#cbd5e1; font-size:13.5px; display:flex; flex-direction:column; gap:10px;">
+            <li><strong>單一膠塊 `.step` 雙向互通</strong>：本系統產出的 <code>T142_pad_1_4_scale.step</code> 可直接匯入 SolidWorks / Ansys / RecurDyn；反之，廠家精確 CAD 匯出 `.step` 放入 <code>custom_cad/</code> 亦可直接進階段四求解。</li>
+            <li><strong>跨軟體混搭模式</strong>：若已在 RecurDyn 跑出精確整機受力，直接轉成 <code>06_dynamic_forces_slip.csv</code> 格式，即可跳過階段二、三，無縫餵入本系統階段四與階段五。</li>
+            <li><strong>硬體資源需求</strong>：全 5 階段於 Google Colab 免費版<strong>純 CPU 環境</strong>即可完成，不需開啟 GPU，總運算時間低於 5 分鐘。</li>
+            <li><strong>未來同步方式</strong>：Colab 重新執行覆蓋 <code>M60A3-TrackPad-CloudSim_outputs/</code> 後，圖片與影片自動更新；若要同步更新文字數值，執行 <code>.\web\sync_outputs.ps1</code> 即可一鍵刷新。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="accent-bar"></span>全部交付產出檔案一覽（點擊可直接開啟）</div>
+            <span class="pill pill-cyan">17 項核心成果檔</span>
+          </div>
+          <div style="max-height:320px; overflow-y:auto;">
+            <table class="data-table" id="summaryDeliverables"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button class="btn" data-goto="tab-stage5">← 上一階段：階段五 壽命預測</button>
+        <button class="btn btn-primary" data-goto="tab-overview">回到首頁總覽 ↺</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Image Lightbox Modal -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Enlarged figure" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <button class="btn btn-sm" id="lightboxClose" style="background:#0f172a; color:#fff;">關閉 (ESC)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/sim_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

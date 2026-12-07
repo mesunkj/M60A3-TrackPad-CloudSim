@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "simulation_duration_s": 5.0,
+  "steady_window_s": [
+    1.2,
+    5.0
+  ],
+  "wall_clock_s": 53.98,
+  "target_vertical_load_N": 2500.0,
+  "steady_total_normal_mean_N": 2640.07,
+  "steady_total_normal_std_N": 725.8,
+  "load_equilibrium_error_pct": 5.6,
+  "steady_torque_mean_Nm": 11.16,
+  "w_max_N": 1844.76,
+  "w_mean_contact_N": 839.49,
+  "ft_at_wmax_N": 90.77,
+  "effective_mu_measured": 0.049,
+  "loop_frequency_Hz": 4.574,
+  "n_cycles_in_steady_window": 17.38,
+  "slip_per_cycle_m": 0.003149,
+  "slip_per_cycle_mm": 3.1492,
+  "frictional_work_per_cycle_J": 0.147,
+  "outputs": {
+    "csv": "/content/drive/MyDrive/M60A3-TrackPad-CloudSim_outputs/06_dynamic_forces_slip.csv",
+    "curves_png": "/content/drive/MyDrive/M60A3-TrackPad-CloudSim_outputs/07_force_torque_curves.png",
+    "video_mp4": "/content/drive/MyDrive/M60A3-TrackPad-CloudSim_outputs/08_rig_motion_preview.mp4"
+  }
+}
